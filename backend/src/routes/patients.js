@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const c = require('../controllers/patientsController');
+router.get('/', c.list);
+router.get('/:id', c.getOne);
+router.post('/', c.create);
+router.put('/:id', c.update);
+router.delete('/:id', c.remove);
+router.get('/:id/discounts', c.getDiscounts);
+router.post('/:id/discounts', c.addDiscount);
+router.delete('/:id/discounts/:discountId', c.removeDiscount);
+module.exports = router;
